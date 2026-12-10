@@ -2,27 +2,277 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>EvR 7 · Lernpfade</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600&display=swap">
 <style>
-:root{--paper:#fbf6ec;--ink:#2b2420;--terra:#b5532f;--teal:#1f7a7a;--gold:#c9962b;--line:#e2cfa3}
+:root{--paper:#fbf6ec;--ink:#2b2420;--terra:#b5532f;--teal:#1f7a7a;--gold:#c9962b;--line:#e2cfa3;--navy:#1f2c55;--muted:#6b5a48}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:17px;line-height:1.5;padding:32px max(16px,env(safe-area-inset-left,0px))}
-main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-.eyebrow{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
-h1{font-family:"Cinzel",Georgia,serif;color:var(--terra);font-size:clamp(26px,5vw,36px);margin:0}
-a.card{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 18px}
-a.card:hover,a.card:focus-visible{border-color:var(--gold);outline:none}
-.n{width:44px;height:44px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--terra);clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
-.t{font-weight:800;font-size:19px}.s{color:#6b5a48;font-size:15px}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:17px;line-height:1.5;
+  background:var(--paper) radial-gradient(circle at 1px 1px,rgba(181,83,47,.07) 1px,transparent 1.5px) 0 0/22px 22px}
+a{color:inherit}
+
+/* ---------- Kopf mit Panorama ---------- */
+header{position:relative;overflow:hidden;color:#fff;min-height:400px;display:flex;align-items:flex-end}
+header svg.pano{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;z-index:2;width:100%;max-width:980px;margin:0 auto;padding:40px 22px 92px}
+.eyebrow{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  background:rgba(255,255,255,.9);color:var(--teal);padding:5px 12px;border-radius:99px}
+h1{font-family:"Cinzel",Georgia,serif;font-weight:800;font-size:clamp(38px,8vw,66px);line-height:1.02;margin:12px 0 6px;
+  color:#fff;text-shadow:0 3px 0 rgba(90,40,20,.35),0 8px 26px rgba(30,20,50,.45)}
+.hero p{margin:0;max-width:34em;font-weight:700;font-size:18px;text-shadow:0 2px 10px rgba(20,15,40,.6)}
+.hello{font-family:"Caveat",cursive;font-size:28px;line-height:1;margin-top:10px;color:#ffe9a8;text-shadow:0 2px 8px rgba(0,0,0,.45);min-height:28px}
+
+.twinkle{animation:tw 3s ease-in-out infinite}
+.twinkle:nth-child(3n){animation-delay:1s}.twinkle:nth-child(3n+1){animation-delay:2s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+.sun{animation:pulse 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{scale:1}50%{scale:1.06}}
+.walker{animation:walk 16s linear infinite}
+@keyframes walk{from{offset-distance:0%}to{offset-distance:100%}}
+.bob{animation:bob .6s ease-in-out infinite alternate;transform-box:fill-box}
+@keyframes bob{to{translate:0 -2px}}
+.cloud{animation:drift 40s linear infinite}
+@keyframes drift{from{translate:-120px 0}to{translate:1500px 0}}
+
+/* ---------- Inhalt ---------- */
+main{max-width:980px;margin:0 auto;padding:30px 22px 50px}
+.lb{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
+.lb .medal{width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:var(--terra);color:#fff;font-family:"Cinzel",serif;font-weight:800;font-size:26px;
+  box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--gold)}
+.lb small{display:block;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.lb h2{margin:0;font-family:"Cinzel",serif;font-size:clamp(22px,4vw,30px);color:var(--terra);line-height:1.15}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+a.card{position:relative;display:flex;flex-direction:column;text-decoration:none;background:#fff;border-radius:20px;overflow:hidden;
+  border:2px solid var(--line);box-shadow:0 6px 0 var(--line),0 14px 30px rgba(80,50,20,.10);
+  transition:translate .18s ease,box-shadow .18s ease,border-color .18s}
+a.card:hover,a.card:focus-visible{translate:0 -5px;border-color:var(--gold);outline:none;
+  box-shadow:0 11px 0 var(--gold),0 22px 40px rgba(80,50,20,.18)}
+a.card:active{translate:0 2px;box-shadow:0 3px 0 var(--gold)}
+.scene{display:block;width:100%;height:auto;aspect-ratio:16/8}
+.tag{position:absolute;top:12px;left:12px;font-weight:800;font-size:13px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.92);color:var(--ink)}
+.card.night .tag{background:rgba(31,44,85,.85);color:#ffe9a8}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.t{font-family:"Cinzel",serif;font-weight:800;font-size:22px;line-height:1.15;color:var(--terra)}
+.card.night .t{color:var(--navy)}
+.s{color:var(--muted);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:#f6ecd8;color:#7a5a2a}
+.card.night .chips span{background:#e9ecf6;color:#33406b}
+.foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prog{flex:1;white-space:nowrap;display:flex;gap:5px;align-items:center;font-size:13px;font-weight:800;color:var(--muted)}
+.prog i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);background:#fff;display:inline-block}
+.prog i.on{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 3px #fff}
+.card.night .prog i.on{background:var(--navy);border-color:var(--navy)}
+.go{flex:none;font-weight:800;font-size:15px;color:#fff;background:var(--terra);padding:8px 14px;border-radius:99px;white-space:nowrap}
+.card.night .go{background:var(--navy)}
+
+.soon{border:2.5px dashed var(--line);border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:6px;padding:26px;color:var(--muted);min-height:220px;background:rgba(255,255,255,.45)}
+.soon svg{opacity:.75}
+.soon b{font-family:"Cinzel",serif;color:#a08b6c;font-size:19px}
+
+.tips{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tip{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px}
+.tip .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#f6ecd8}
+.tip b{display:block;font-size:16px}
+code{background:#f6ecd8;padding:1px 6px;border-radius:6px;font-weight:800}
+footer{text-align:center;color:#a08b6c;font-size:13px;padding:0 20px 34px}
+
+@media (max-width:600px){.hello{font-size:24px}.hero{padding-bottom:80px}header{min-height:420px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+
+<header>
+  <svg class="pano" viewBox="0 0 1400 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#f3b46a"/>
+        <stop offset=".38" stop-color="#e9845a"/>
+        <stop offset=".6" stop-color="#7b5a8c"/>
+        <stop offset=".82" stop-color="#2a3566"/>
+        <stop offset="1" stop-color="#151d3d"/>
+      </linearGradient>
+      <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#000" stop-opacity=".05"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".35"/>
+      </linearGradient>
+      <linearGradient id="dune1" x1="0" x2="1">
+        <stop offset="0" stop-color="#e2a564"/><stop offset=".55" stop-color="#a86a5c"/><stop offset="1" stop-color="#2c3158"/>
+      </linearGradient>
+      <linearGradient id="dune2" x1="0" x2="1">
+        <stop offset="0" stop-color="#c98447"/><stop offset=".55" stop-color="#7e4f52"/><stop offset="1" stop-color="#1c2246"/>
+      </linearGradient>
+      <path id="road" d="M-40 318 C 200 290, 300 300, 470 284 S 760 262, 900 270 S 1180 268, 1440 250"/>
+    </defs>
+    <rect width="1400" height="400" fill="url(#sky)"/>
+    <!-- Sonne links, Mond und Sterne rechts -->
+    <circle class="sun" cx="190" cy="110" r="46" fill="#ffe08a" opacity=".95"/>
+    <circle cx="190" cy="110" r="74" fill="#ffe08a" opacity=".18"/>
+    <g fill="#fff">
+      <circle class="twinkle" cx="980" cy="40" r="1.8"/><circle class="twinkle" cx="1040" cy="90" r="1.4"/>
+      <circle class="twinkle" cx="1100" cy="30" r="2"/><circle class="twinkle" cx="1160" cy="120" r="1.3"/>
+      <circle class="twinkle" cx="1210" cy="60" r="1.7"/><circle class="twinkle" cx="1300" cy="38" r="1.5"/>
+      <circle class="twinkle" cx="1350" cy="100" r="2"/><circle class="twinkle" cx="1250" cy="150" r="1.2"/>
+      <circle class="twinkle" cx="900" cy="70" r="1.2"/><circle class="twinkle" cx="1380" cy="170" r="1.4"/>
+      <circle class="twinkle" cx="1120" cy="170" r="1.1"/><circle class="twinkle" cx="1010" cy="140" r="1.3"/>
+    </g>
+    <g transform="translate(1270 92)"><circle r="28" fill="#fff4cf"/><circle cx="12" cy="-7" r="25" fill="#1d2650"/></g>
+    <g class="cloud" fill="#fff" opacity=".35"><ellipse cx="0" cy="70" rx="60" ry="14"/><ellipse cx="34" cy="60" rx="34" ry="14"/></g>
+
+    <g transform="translate(0 70)">
+    <!-- Hügel -->
+    <path d="M0 250 Q 180 200 360 236 T 720 222 T 1060 214 T 1400 206 V400 H0Z" fill="url(#dune1)"/>
+    <!-- Stadt Jerusalem (Tag, links-mitte) -->
+    <g fill="#9c5a3f" opacity=".9" transform="translate(330 168)">
+      <rect x="0" y="34" width="250" height="38"/>
+      <rect x="20" y="10" width="34" height="62"/><rect x="66" y="22" width="48" height="50"/>
+      <path d="M126 72 V24 L170 4 L214 24 V72Z"/>
+      <rect x="226" y="16" width="22" height="56"/>
+      <g fill="#e9a76a"><rect x="30" y="22" width="6" height="10"/><rect x="80" y="34" width="6" height="9"/><rect x="164" y="34" width="10" height="14" rx="5"/></g>
+    </g>
+    <!-- Stadt bei Nacht (rechts) mit Lichtern -->
+    <g transform="translate(940 160)">
+      <g fill="#141a38">
+        <rect x="0" y="40" width="280" height="40"/><rect x="18" y="14" width="40" height="66"/>
+        <rect x="74" y="26" width="52" height="54"/><path d="M140 80 V30 L180 8 L220 30 V80Z"/>
+        <rect x="232" y="20" width="30" height="60"/>
+      </g>
+      <g fill="#ffd36b"><rect x="28" y="26" width="6" height="9"/><rect x="40" y="46" width="6" height="9"/>
+        <rect x="88" y="38" width="6" height="9"/><rect x="172" y="40" width="9" height="13" rx="4.5"/>
+        <rect x="240" y="34" width="6" height="9"/><rect x="104" y="56" width="6" height="9"/></g>
+    </g>
+    <!-- vorderer Hügel + Weg -->
+    <path d="M0 290 Q 240 256 520 278 T 1000 262 T 1400 250 V400 H0Z" fill="url(#dune2)"/>
+    <use href="#road" fill="none" stroke="#f6dcae" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" opacity=".8"/>
+    <!-- Wanderer -->
+    <g class="walker" style="offset-path:path('M-40 318 C 200 290, 300 300, 470 284 S 760 262, 900 270 S 1180 268, 1440 250');offset-rotate:0deg">
+      <g class="bob" transform="translate(0 -24)">
+        <path d="M-7 22 L-4 0 L4 0 L7 22Z" fill="#6b3a2a"/>
+        <circle cx="0" cy="-5" r="5.5" fill="#d9a77c"/>
+        <path d="M-6 -7 Q0 -14 6 -7 L6 -3 L-6 -3Z" fill="#efe4cf"/>
+        <line x1="9" y1="-6" x2="11" y2="24" stroke="#4b2c1d" stroke-width="2"/>
+      </g>
+    </g>
+    </g>
+    <rect width="1400" height="400" fill="url(#fade)"/>
+  </svg>
+  <div class="hero">
+    <span class="eyebrow">Evangelische Religionslehre · Jahrgangsstufe 7</span>
+    <h1>Lernpfade</h1>
+    <p>Wähle deinen Lernpfad, erkunde die Stationen, sammle Punkte – und lade am Ende deine Ergebnisse als PDF herunter.</p>
+    <div class="hello" id="hello"></div>
+  </div>
+</header>
+
 <main>
-  <div><div class="eyebrow">Evangelische Religionslehre · Jahrgangsstufe 7</div><h1>Lernpfade</h1></div>
-  <a class="card" href="paulus-stunde2/"><span class="n">2</span><span><span class="t">Paulus, der fromme Jude</span><br><span class="s">Lernbereich 2 · Stunde 2 · Pharisäer, Gebote der Tora, Sabbat, koscheres Essen</span></span></a>
-  <a class="card" href="paulus-stunde3/"><span class="n">3</span><span><span class="t">Paulus, der Christenverfolger</span><br><span class="s">Lernbereich 2 · Stunde 3 · Podcast „Jerusalem Heute“, Stephanus, Verfolgung, die Gründe des Saulus</span></span></a>
+  <section>
+    <div class="lb">
+      <span class="medal">2</span>
+      <div><small>Lernbereich 2</small><h2>Paulus überwindet Grenzen</h2></div>
+    </div>
+
+    <div class="grid">
+      <!-- Stunde 2 -->
+      <a class="card day" href="paulus-stunde2/" data-key="lernpfad-paulus-2-v4">
+        <svg class="scene" viewBox="0 0 320 160" aria-hidden="true">
+          <defs><linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c47c"/><stop offset="1" stop-color="#fbe6bf"/></linearGradient></defs>
+          <rect width="320" height="160" fill="url(#d2)"/>
+          <circle class="sun" cx="262" cy="42" r="22" fill="#fff1b8"/>
+          <path d="M0 118 Q 90 92 170 112 T 320 104 V160 H0Z" fill="#e5b06f"/>
+          <g fill="#c07a4d" transform="translate(56 54)">
+            <rect x="0" y="34" width="180" height="40"/><rect x="12" y="12" width="30" height="62"/>
+            <path d="M58 74 V30 L96 10 L134 30 V74Z"/><rect x="146" y="20" width="24" height="54"/>
+            <g fill="#f7dfb0"><rect x="88" y="40" width="16" height="22" rx="8"/><rect x="20" y="24" width="6" height="10"/><rect x="152" y="32" width="6" height="10"/></g>
+          </g>
+          <path d="M0 140 Q 120 122 220 138 T 320 132 V160 H0Z" fill="#d49a5c"/>
+          <!-- Torarolle -->
+          <g transform="translate(232 104)">
+            <rect x="-26" y="-2" width="52" height="26" fill="#fbf2dc" stroke="#8a5a2a" stroke-width="2"/>
+            <rect x="-34" y="-8" width="10" height="38" rx="5" fill="#8a5a2a"/><rect x="24" y="-8" width="10" height="38" rx="5" fill="#8a5a2a"/>
+            <g stroke="#b9a07a" stroke-width="2"><line x1="-18" y1="6" x2="18" y2="6"/><line x1="-18" y1="12" x2="14" y2="12"/><line x1="-18" y1="18" x2="16" y2="18"/></g>
+          </g>
+        </svg>
+        <span class="tag">Stunde 2 · Tag</span>
+        <div class="body">
+          <div class="t">Paulus, der fromme Jude</div>
+          <div class="s">Begleite den jungen Saulus durch Jerusalem und entdecke, wie er als Pharisäer gelebt hat.</div>
+          <div class="chips"><span>Pharisäer</span><span>Tora</span><span>Sabbat</span><span>koscher</span></div>
+          <div class="foot"><span class="prog" aria-label="Fortschritt"></span><span class="go">Los geht’s →</span></div>
+        </div>
+      </a>
+
+      <!-- Stunde 3 -->
+      <a class="card night" href="paulus-stunde3/" data-key="lernpfad-paulus-3-v1">
+        <svg class="scene" viewBox="0 0 320 160" aria-hidden="true">
+          <defs><linearGradient id="n3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151d3d"/><stop offset="1" stop-color="#3a4a85"/></linearGradient></defs>
+          <rect width="320" height="160" fill="url(#n3)"/>
+          <g fill="#fff"><circle class="twinkle" cx="30" cy="24" r="1.4"/><circle class="twinkle" cx="80" cy="44" r="1.2"/><circle class="twinkle" cx="130" cy="18" r="1.6"/>
+            <circle class="twinkle" cx="190" cy="36" r="1.1"/><circle class="twinkle" cx="300" cy="62" r="1.3"/><circle class="twinkle" cx="160" cy="58" r="1"/></g>
+          <g transform="translate(258 38)"><circle r="18" fill="#fff4cf"/><circle cx="8" cy="-5" r="16" fill="#1a2348"/></g>
+          <g fill="#0f1430" transform="translate(30 58)">
+            <rect x="0" y="40" width="260" height="62"/>
+            <g><rect x="0" y="30" width="16" height="12"/><rect x="28" y="30" width="16" height="12"/><rect x="56" y="30" width="16" height="12"/><rect x="200" y="30" width="16" height="12"/><rect x="228" y="30" width="16" height="12"/></g>
+            <rect x="96" y="10" width="34" height="92"/><path d="M140 102 V36 L170 18 L200 36 V102Z"/>
+          </g>
+          <g fill="#ffd36b"><rect x="132" y="84" width="6" height="9"/><rect x="190" y="82" width="10" height="14" rx="5"/><rect x="56" y="112" width="6" height="9"/><rect x="250" y="110" width="6" height="9"/></g>
+          <!-- Fackeln -->
+          <g transform="translate(70 120)"><rect x="-2" y="0" width="4" height="22" fill="#6b4a2a"/><path class="sun" d="M0 -12 Q7 -3 0 2 Q-7 -3 0 -12Z" fill="#ffb347"/></g>
+          <g transform="translate(250 120)"><rect x="-2" y="0" width="4" height="22" fill="#6b4a2a"/><path class="sun" d="M0 -12 Q7 -3 0 2 Q-7 -3 0 -12Z" fill="#ffb347"/></g>
+          <!-- Mikrofon / Podcast -->
+          <g transform="translate(160 132)"><rect x="-7" y="-14" width="14" height="22" rx="7" fill="#c9962b"/><path d="M-11 0 Q0 14 11 0" fill="none" stroke="#c9962b" stroke-width="2.5"/><line x1="0" y1="10" x2="0" y2="18" stroke="#c9962b" stroke-width="2.5"/></g>
+        </svg>
+        <span class="tag">Stunde 3 · Nacht</span>
+        <div class="body">
+          <div class="t">Paulus, der Christenverfolger</div>
+          <div class="s">Ein Podcast aus Jerusalem bei Nacht: Was geschah mit Stephanus – und warum verfolgte Saulus die ersten Christen?</div>
+          <div class="chips"><span>Podcast</span><span>Stephanus</span><span>Verfolgung</span><span>Warum?</span></div>
+          <div class="foot"><span class="prog" aria-label="Fortschritt"></span><span class="go">Los geht’s →</span></div>
+        </div>
+      </a>
+
+      <div class="soon">
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="none" stroke="#c9b48e" stroke-width="3" stroke-dasharray="5 6"/><path d="M18 34 Q28 14 38 34" fill="none" stroke="#c9b48e" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="22" r="3" fill="#c9b48e"/></svg>
+        <b>Der Weg geht weiter …</b>
+        <span>Weitere Lernpfade folgen.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tips" aria-label="Hinweise">
+    <div class="tip"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#c9962b"/></svg></span>
+      <span><b>Fortschritt bleibt gespeichert</b>Dein Stand wird auf diesem Gerät gespeichert. Du kannst jederzeit weitermachen.</span></div>
+    <div class="tip"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="#fbf2dc" stroke="#b5532f" stroke-width="2"/><path d="M9 13h7M9 17h7M9 9h4" stroke="#b5532f" stroke-width="2"/></svg></span>
+      <span><b>Ergebnisse als PDF</b>Am Ziel lädst du deine Antworten herunter und legst sie in GoodNotes ab.</span></div>
+    <div class="tip"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2" fill="none" stroke="#1f7a7a" stroke-width="2.4" stroke-linecap="round"/><path d="M3 3v5h5" fill="none" stroke="#1f7a7a" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <span><b>Neu starten</b>Im Lernpfad über den Knopf „Zurücksetzen“ oder mit <code>#neu</code> am Ende der Adresse.</span></div>
+  </section>
 </main>
+<footer>Evangelische Religionslehre · Realschule · Jahrgangsstufe 7</footer>
+
+<script>
+(function(){
+  var names=[];
+  document.querySelectorAll('a.card[data-key]').forEach(function(card){
+    var S=null;
+    try{var raw=localStorage.getItem(card.dataset.key); if(raw) S=JSON.parse(raw);}catch(e){}
+    var done=["s1","s2","s3","s4"].filter(function(k){return S&&S.done&&S.done[k]}).length;
+    var html='';
+    for(var i=0;i<4;i++) html+='<i class="'+(i<done?'on':'')+'"></i>';
+    html+='<span>&nbsp;'+done+'/4</span>';
+    card.querySelector('.prog').innerHTML=html;
+    var go=card.querySelector('.go');
+    if(done===4) go.textContent='Ansehen ✓';
+    else if(S&&(done>0||(S.name||'').trim())) go.textContent='Weiter →';
+    if(S&&S.name&&String(S.name).trim()) names.push(String(S.name).trim().split(/\s+/)[0]);
+  });
+  if(names.length){document.getElementById('hello').textContent='Schön, dass du wieder da bist, '+names[0]+'!';}
+})();
+</script>
 </body>
 </html>

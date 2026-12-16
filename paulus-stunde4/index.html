@@ -284,6 +284,11 @@ label.lab{font-weight:800}
 .audio audio{margin:4px 0 2px}
 .scale-f{animation:sfall 2.6s ease-in infinite}.scale-f.f2{animation-delay:-.6s}.scale-f.f3{animation-delay:-1.3s}.scale-f.f4{animation-delay:-1.9s}
 @keyframes sfall{0%{translate:0 0;opacity:0}15%{opacity:1}100%{translate:0 90px;opacity:0}}
+.jpgs{margin-top:14px;text-align:left}.jtabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:3px solid var(--line)}
+.jtab{font:inherit;font-weight:800;font-size:16px;min-height:44px;padding:8px 18px;border:2px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:#fff;color:var(--teal);cursor:pointer;margin-bottom:-3px}
+.jtab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.jview{background:#fff;border:2px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:14px}
+.jview img{display:block;width:100%;max-width:520px;margin:0 auto;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .spot.next .ring{animation:pulse 1.6s ease-out infinite}
 .basket.r{border-color:var(--terra);background:#fdf1e8}.basket.r .bh{background:var(--terra)}.basket.u{border-color:var(--teal);background:#eef4fb}.basket.u .bh{background:var(--teal)}
 @media (prefers-reduced-motion:reduce){ *{animation:none!important} }
@@ -1207,8 +1212,8 @@ label.lab{font-weight:800}
   }
   function pdfStep(box){
     box.innerHTML=`<div class="card pdfbox"><p class="rt" style="font-family:var(--display);font-weight:800;color:var(--terra);font-size:28px;margin:0">${total()} von ${MAX} Mosaiksteinen!</p><p class="note" style="font-size:17px">Dein Rang: <b>${rankOf(total())}</b> · Prüfcode <b>${codeFor(S.name,total())}</b></p>
-      <p class="note">Tippe auf einen Knopf: Die <b>PDF</b> öffnest du mit „Teilen → GoodNotes“. Als <b>JPG</b> bekommst du ein Bild pro Seite.</p>
-      <div class="row" style="justify-content:center"><button class="btn big" data-pdf>PDF für GoodNotes erstellen</button><button class="btn sec" data-jpg>Als Bild (JPG) speichern</button><button class="btn sec" data-home>Zur Karte</button></div><p class="note" data-st aria-live="polite"></p></div>
+      <p class="note">Tippe auf einen Knopf: Die <b>PDF</b> öffnest du mit „Teilen → GoodNotes“. Bei <b>JPG</b> erscheint für jede Seite ein Reiter – lade die Seiten einzeln herunter.</p>
+      <div class="row" style="justify-content:center"><button class="btn big" data-pdf>PDF für GoodNotes erstellen</button><button class="btn sec" data-jpg>Als Bild (JPG) speichern</button><button class="btn sec" data-home>Zur Karte</button></div><p class="note" data-st aria-live="polite"></p><div class="jpgs" data-jpgs hidden></div></div>
       <div class="sheet-wrap"><div data-prev-pages style="display:flex;flex-direction:column;gap:16px"></div></div>`;
     buildPages(box.querySelector('[data-prev-pages]'));
     box.querySelector('[data-home]').onclick=home;
@@ -1233,12 +1238,25 @@ label.lab{font-weight:800}
         stage.innerHTML="";
         try{
           if(kind==="pdf"){ await saveFile(base+".pdf",makePdf(imgs)); stt.textContent="Fertig! Öffne die PDF und tippe auf „Teilen → GoodNotes“."; }
-          else{ for(let i=0;i<imgs.length;i++){ stt.textContent=`Bild ${i+1} von ${imgs.length} wird gespeichert …`; await saveFile(`${base}_Seite${i+1}.jpg`,imgs[i].blob); await new Promise(r=>setTimeout(r,400)); }
-            stt.textContent=`Fertig! ${imgs.length} Bilder (eins pro Seite) sind gespeichert – zum Beispiel unter „Dateien → Downloads“ oder in „Fotos“.`; }
+          else{ showJpgTabs(imgs,base); stt.textContent=`Fertig! Wähle oben eine Seite und lade sie einzeln herunter.`; }
         }catch(er){ stt.textContent=er&&er.code==="declined"?"Speichern abgebrochen. Du kannst es jederzeit noch einmal versuchen.":"Speichern war hier nicht möglich. Versuche es noch einmal."; box.querySelectorAll('[data-pdf],[data-jpg]').forEach(b=>b.disabled=false); return; }
         burst(btn);
       }catch(err){ stt.textContent="Das hat leider nicht geklappt. Versuche es noch einmal."; }
       box.querySelectorAll('[data-pdf],[data-jpg]').forEach(b=>b.disabled=false);
+    }
+    function showJpgTabs(imgs,base){
+      const w=box.querySelector('[data-jpgs]'); w.hidden=false;
+      (w._urls||[]).forEach(u=>URL.revokeObjectURL(u)); w._urls=imgs.map(m=>URL.createObjectURL(m.blob));
+      w.innerHTML=`<div class="jtabs" role="tablist">${imgs.map((m,i)=>`<button class="jtab" role="tab" data-i="${i}">Seite ${i+1}</button>`).join('')}</div>
+        <div class="jview"><img data-img alt=""><div class="row" style="justify-content:center;margin-top:12px"><button class="btn big" data-one></button></div>
+        <p class="note" style="text-align:center;margin:8px 0 0">Tipp für das iPad: Du kannst auch lange auf das Bild drücken und „Zu Fotos hinzufügen“ wählen.</p></div>`;
+      const show=i=>{ w.querySelectorAll('.jtab').forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});
+        const img=w.querySelector('[data-img]'); img.src=w._urls[i]; img.alt=`Ergebnisblatt Seite ${i+1}`;
+        const b=w.querySelector('[data-one]'); b.textContent=`Seite ${i+1} als JPG herunterladen`; b.disabled=false;
+        b.onclick=async()=>{ b.disabled=true; try{ await saveFile(`${base}_Seite${i+1}.jpg`,imgs[i].blob); stt.textContent=`Seite ${i+1} ist gespeichert.`; burst(b); }
+          catch(er){ stt.textContent=er&&er.code==="declined"?"Speichern abgebrochen.":"Speichern war hier nicht möglich. Versuche es noch einmal."; } b.disabled=false; }; };
+      w.querySelectorAll('.jtab').forEach(t=>t.onclick=()=>show(+t.dataset.i));
+      show(0); w.scrollIntoView({behavior:"smooth",block:"start"});
     }
     box.querySelector('[data-pdf]').onclick=e=>doExport("pdf",e.currentTarget);
     box.querySelector('[data-jpg]').onclick=e=>doExport("jpg",e.currentTarget);
